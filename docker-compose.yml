@@ -11,6 +11,7 @@ services:
       # QQ邮箱示例：SMTP_HOST=smtp.qq.com，SMTP_USER=你的QQ邮箱，SMTP_PASS=QQ邮箱授权码
       BAIDU_COOKIE: "改成你的百度Cookie（贴吧签到用，含BDUSS和STOKEN）"
       TENCENT_COOKIE: "改成你的腾讯视频Cookie"
+      PROXY: ""  # 可选，如 http://192.168.1.1:7890
       SMTP_HOST: ""
       SMTP_USER: ""
       SMTP_PASS: ""
