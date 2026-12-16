@@ -30,7 +30,7 @@ def _sign_once():
                       "Chrome/124.0 Safari/537.36",
     })
     # 1. 飞客统一登录页（acs），拿 CSRF
-    r = s.get(LOGIN_URL, timeout=(8, 60))
+    r = s.get(LOGIN_URL, timeout=(5, 15))
     m = re.search(r'name="_csrf" value="([^"]+)"', r.text)
     if not m:
         raise RuntimeError(f"{NAME}: 登录页没拿到 CSRF，可能被拦截")
@@ -41,12 +41,12 @@ def _sign_once():
               "cc": "86" if re.fullmatch(r"1\d{10}", username) else "",
               "password": password},
         headers={"Referer": LOGIN_URL},
-        timeout=(8, 60),
+        timeout=(5, 15),
     )
     if "密码" in r.text and ("错误" in r.text or "不正确" in r.text):
         raise RuntimeError(f"{NAME}: 账号或密码错误")
     # 3. 打开签到页确认登录状态
-    r = s.get(f"{BASE}/plugin.php?id=k_misign:sign", timeout=(8, 60))
+    r = s.get(f"{BASE}/plugin.php?id=k_misign:sign", timeout=(5, 15))
     r.encoding = "gbk"
     if "退出" not in r.text:
         raise RuntimeError(
@@ -61,7 +61,7 @@ def _sign_once():
     r = s.get(
         f"{BASE}/plugin.php?id=k_misign:sign&operation=qiandao"
         f"&formhash={fh}&from=insign&is_ajax=1",
-        timeout=(8, 60),
+        timeout=(5, 15),
     )
     r.encoding = "gbk"
     if "签到成功" in r.text:
@@ -74,11 +74,12 @@ def _sign_once():
 def sign():
     import time
     last = None
-    for attempt in range(30):
+    for attempt in range(3):
         try:
             return _sign_once()
         except Exception as e:
             last = e
-            if attempt < 29:
-                time.sleep(20)
+            print(f'{NAME}: 第{attempt+1}次失败 {e}', flush=True)
+            if attempt < 2:
+                time.sleep(10)
     raise last
