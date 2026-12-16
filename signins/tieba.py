@@ -7,7 +7,7 @@ NAME = "百度贴吧"
 
 
 def sign():
-    cookie = os.environ.get("BAIDU_COOKIE", "").strip()
+    cookie = os.environ.get("BAIDU_COOKIE", "").strip().strip('"').strip()
     if not cookie or "改成" in cookie:
         return f"{NAME}: 未配置 Cookie，跳过"
     s = requests.Session()
