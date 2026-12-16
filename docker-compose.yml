@@ -1,9 +1,15 @@
 services:
-  flyert-signin:
-    image: ghcr.io/suntreef/flyert-signin:latest
-    container_name: flyert-signin
+  home-signin:
+    image: ghcr.io/suntreef/home-signin:latest
+    container_name: home-signin
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
       FLYERT_USERNAME: "改成你的飞客账号"
       FLYERT_PASSWORD: "改成你的飞客密码"
+      # 邮件通知（可选）：填了 SMTP 才会发，默认发到哆啦B梦邮箱 fjj@muse.ai
+      # QQ邮箱示例：SMTP_HOST=smtp.qq.com，SMTP_USER=你的QQ邮箱，SMTP_PASS=QQ邮箱授权码
+      SMTP_HOST: ""
+      SMTP_USER: ""
+      SMTP_PASS: ""
+      NOTIFY_TO: "fjj@muse.ai"
