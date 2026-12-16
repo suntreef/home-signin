@@ -10,6 +10,7 @@ _proxy = os.environ.get('PROXY', '').strip()
 if _proxy and '你的' not in _proxy:
     os.environ['http_proxy'] = _proxy
     os.environ['https_proxy'] = _proxy
+    os.environ['no_proxy'] = 'baidu.com,qq.com,video.qq.com'
 
 from signins import flyert, tieba, tencent_video
 from notify import notify
