@@ -23,7 +23,28 @@ def _sign_once():
     password = os.environ.get("FLYERT_PASSWORD", "")
     if not username or not password:
         return f"{NAME}: 未配置账号，跳过"
+    cookie = os.environ.get("FLYERT_COOKIE", "").strip().strip('"').strip("'")
     s = requests.Session()
+    if cookie and "改成" not in cookie:
+        s.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36", "Cookie": cookie})
+        r = s.get(f"{BASE}/plugin.php?id=k_misign:sign", timeout=(5, 15))
+        r.encoding = "gbk"
+        if r.status_code == 403:
+            raise RuntimeError(f"{NAME}: Cookie模式仍403，出口被拦")
+        if "退出" not in r.text:
+            raise RuntimeError(f"{NAME}: Cookie失效，请重新复制")
+        if "今日已签" in r.text or "已签到" in r.text:
+            return f"{NAME}: 今天已经签到过了"
+        fh = _formhash(r.text)
+        if not fh:
+            raise RuntimeError(f"{NAME}: 签到页没拿到 formhash")
+        r = s.get(f"{BASE}/plugin.php?id=k_misign:sign&operation=qiandao&formhash={fh}&from=insign&is_ajax=1", timeout=(5, 15))
+        r.encoding = "gbk"
+        if "签到成功" in r.text:
+            return f"{NAME}: 签到成功"
+        if "已签" in r.text:
+            return f"{NAME}: 今天已经签到过了"
+        raise RuntimeError(f"{NAME}: 签到返回异常：{r.text[:120]}")
     s.headers.update({
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                       "AppleWebKit/537.36 (KHTML, like Gecko) "
