@@ -23,4 +23,4 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64,linux/arm64
-          tags: ghcr.io/suntreef/flyert-signin:latest
+          tags: ghcr.io/suntreef/home-signin:latest
