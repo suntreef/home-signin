@@ -1,0 +1,9 @@
+services:
+  flyert-signin:
+    image: ghcr.io/suntreef/flyert-signin:latest
+    container_name: flyert-signin
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      FLYERT_USERNAME: "改成你的飞客账号"
+      FLYERT_PASSWORD: "改成你的飞客密码"
