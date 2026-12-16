@@ -7,10 +7,12 @@ from notify import notify
 MODULES = [flyert, tieba, tencent_video]
 notified = set()  # (模块名, 日期) 当天只通知一次
 
+print(datetime.now().strftime('%F %T'), 'home-signin 启动，模块:', [m.NAME for m in MODULES], flush=True)
 while True:
     all_ok = True
     for mod in MODULES:
         now = datetime.now()
+        print(now.strftime('%F %T'), f'{mod.NAME}: 开始签到...', flush=True)
         try:
             result = mod.sign()
             print(now.strftime("%F %T"), result, flush=True)
