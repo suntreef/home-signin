@@ -6,6 +6,11 @@ from urllib.parse import urlparse
 
 import requests
 
+_proxy = os.environ.get('PROXY', '').strip()
+if _proxy and '你的' not in _proxy:
+    os.environ['http_proxy'] = _proxy
+    os.environ['https_proxy'] = _proxy
+
 from signins import flyert, tieba, tencent_video
 from notify import notify
 
