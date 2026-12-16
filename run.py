@@ -24,5 +24,5 @@ while True:
         except Exception as e:
             all_ok = False
             print(now.strftime("%F %T"), f"{mod.NAME}: 失败 -", e, flush=True)
-    # 全部成功后每 6 小时检查；有失败每小时重试
-    time.sleep(6 * 3600 if all_ok else 3600)
+    # 每小时检查一次：跨天后 1 小时内完成新一天签到，已签自动跳过
+    time.sleep(3600)
