@@ -1,12 +1,28 @@
 import time
 from datetime import datetime
 from signins import flyert
+from notify import notify
 
-# 成功后每 6 小时检查一次；失败每小时重试
+# 签到模块列表：以后新增签到在 signins/ 下加模块并加到这里
+MODULES = [flyert]
+notified = set()  # (模块名, 日期) 当天只通知一次
+
 while True:
-    try:
-        print(datetime.now().strftime("%F %T"), flyert.sign(), flush=True)
-        time.sleep(6 * 3600)
-    except Exception as e:
-        print(datetime.now().strftime("%F %T"), "失败 -", e, flush=True)
-        time.sleep(3600)
+    all_ok = True
+    for mod in MODULES:
+        now = datetime.now()
+        try:
+            result = mod.sign()
+            print(now.strftime("%F %T"), result, flush=True)
+            key = (mod.NAME, now.strftime("%F"))
+            if key not in notified:
+                notified.add(key)
+                try:
+                    print(now.strftime("%F %T"), notify(f"【签到通知】{result}", f"{result}\n时间：{now:%F %T}（中国时间）"), flush=True)
+                except Exception as e:
+                    print(now.strftime("%F %T"), "通知邮件失败 -", e, flush=True)
+        except Exception as e:
+            all_ok = False
+            print(now.strftime("%F %T"), f"{mod.NAME}: 失败 -", e, flush=True)
+    # 全部成功后每 6 小时检查；有失败每小时重试
+    time.sleep(6 * 3600 if all_ok else 3600)
