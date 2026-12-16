@@ -5,7 +5,7 @@ NAME = "腾讯视频VIP"
 
 
 def sign():
-    cookie = os.environ.get("TENCENT_COOKIE", "").strip()
+    cookie = os.environ.get("TENCENT_COOKIE", "").strip().strip('"').strip()
     if not cookie or "改成" in cookie:
         return f"{NAME}: 未配置 Cookie，跳过"
     headers = {
