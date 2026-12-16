@@ -1,10 +1,10 @@
 import time
 from datetime import datetime
-from signins import flyert, tieba
+from signins import flyert, tieba, tencent_video
 from notify import notify
 
 # 签到模块列表：以后新增签到在 signins/ 下加模块并加到这里
-MODULES = [flyert, tieba]
+MODULES = [flyert, tieba, tencent_video]
 notified = set()  # (模块名, 日期) 当天只通知一次
 
 while True:
